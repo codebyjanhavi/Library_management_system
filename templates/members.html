@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Members - LMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-left">LIBRARY</div>
+    <div class="header-center">
+        <input type="text" class="search-bar" placeholder="Search Member">
+    </div>
+    <div class="header-right">
+        <a href="/dashboard" class="nav-link">Home</a>
+        <a href="/books" class="nav-link">Books</a>
+        <a href="/" class="nav-link">Signin</a>
+    </div>
+</header>
+
+<div class="container">
+
+<aside class="sidebar">
+    <ul class="sidebar-menu">
+        <li class="menu-item"><a href="/add-book">Add Book</a></li>
+        <li class="menu-item"><a href="/issue-book">Issue Book</a></li>
+        <li class="menu-item active"><a href="/members-page">Members</a></li>
+        <li class="menu-item"><a href="/add-member">Add Member</a></li>
+        <li class="menu-item"><a href="/return">Return</a></li>
+    </ul>
+</aside>
+
+<main class="main-content">
+<div class="content-card">
+
+<h2>All Members</h2>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Member ID</th>
+<th>Email</th>
+<th>Contact</th>
+</tr>
+</thead>
+
+<tbody>
+{% for m in members %}
+<tr>
+<td>{{ m.name }}</td>
+<td>{{ m.member_id }}</td>
+<td>{{ m.email }}</td>
+<td>{{ m.phone }}</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+</main>
+
+</div>
+
+</body>
+</html>

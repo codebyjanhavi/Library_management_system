@@ -1,0 +1,1 @@
+cute("SELECT * FROM issued_books")

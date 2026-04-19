@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - LMS</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-left">
+        <span>LIBRARY</span>
+    </div>
+    <div class="header-center">
+        <input type="text" class="search-bar" placeholder="Search a Book">
+    </div>
+    <div class="header-right">
+        <a href="/dashboard" class="nav-link">Home</a>
+        <a href="/books" class="nav-link">Books</a>
+        <a href="/" class="nav-link">Signin</a>
+    </div>
+</header>
+
+<div class="container">
+
+<!-- SIDEBAR (UNCHANGED) -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo-icon">📚</div>
+        <div class="logo-text">LMS</div>
+    </div>
+
+    <ul class="sidebar-menu">
+        <li class="menu-item">
+            <a href="/add-book">
+                <div class="menu-icon">➕</div>
+                <span>Add Book</span>
+            </a>
+        </li>
+
+        <li class="menu-item">
+            <a href="/issue-book">
+                <div class="menu-icon">📖</div>
+                <span>Issue Book</span>
+            </a>
+        </li>
+
+        <li class="menu-item">
+            <a href="/get-member">
+                <div class="menu-icon">🔍</div>
+                <span>Get Member</span>
+            </a>
+        </li>
+
+        <li class="menu-item">
+            <a href="/add-member">
+                <div class="menu-icon">👨‍💼</div>
+                <span>Add Member</span>
+            </a>
+        </li>
+
+        <li class="menu-item">
+            <a href="/return">
+                <div class="menu-icon">↩️</div>
+                <span>Return</span>
+            </a>
+        </li>
+    </ul>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+    <div class="content-card">
+
+        <h1 class="welcome-title">Books List</h1>
+
+        <div class="table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Name</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Copies</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for book in books %}
+                    <tr>
+                        <td>{{ book.book_name }}</td>
+                        <td>{{ book.author }}</td>
+                        <td>{{ book.category }}</td>
+                        <td>{{ book.copies }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</main>
+
+</div>
+
+</body>
+</html>

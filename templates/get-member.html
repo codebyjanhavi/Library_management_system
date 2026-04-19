@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Member - LMS</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <span>LIBRARY</span>
+        </div>
+        <div class="header-center">
+            <input type="text" class="search-bar" placeholder="Search a Book">
+        </div>
+        <div class="header-right">
+            <a href="/dashboard" class="nav-link">Home</a>
+            <a href="/books" class="nav-link">Books</a>
+            <a href="/" class="nav-link">Signin</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">LMS</div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="#">
+                        <div class="menu-icon">👤</div>
+                        <span>Profile</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a href="/add-book">
+                        <div class="menu-icon">➕</div>
+                        <span>Add Book</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a href="/issue-book">
+                        <div class="menu-icon">📖</div>
+                        <span>Issue Book</span>
+                    </a>
+                </li>
+
+                <li class="menu-item active">
+                    <a href="/get-member">
+                        <div class="menu-icon">🔍</div>
+                        <span>Get Member</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a href="/add-member">
+                        <div class="menu-icon">👨‍💼</div>
+                        <span>Add Member</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a href="/return">
+                        <div class="menu-icon">↩️</div>
+                        <span>Return</span>
+                    </a>
+                </li>
+
+                <li class="menu-item">
+                    <a href="/">
+                        <div class="menu-icon">🚪</div>
+                        <span>Log out</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <div class="content-card">
+
+                <!-- Member Selection -->
+                <div class="member-selector">
+                    <label>Select Member:</label>
+                    <select id="memberSelect" onchange="selectMemberFromDropdown()">
+                        <option value="">Choose a member</option>
+                    </select>
+                    <div id="selectedMemberDisplay">Selected: None</div>
+                </div>
+
+                <!-- Profile -->
+                <div class="profile-section" id="profileSection" style="display:none;">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👤</div>
+                        <div class="profile-info">
+                            <h2 id="memberName"></h2>
+                            <p>Member ID: <span id="memberId"></span></p>
+                            <p>Email: <span id="memberEmail"></span></p>
+                            <p>Phone: <span id="memberPhone"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="info-cards-section" id="infoCardsSection" style="display:none;">
+                    
+                    <div class="info-card">
+                        <div class="info-card-title">Age</div>
+                        <div id="memberAge"></div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-card-title">Gender</div>
+                        <div id="memberGender"></div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-card-title">Address</div>
+                        <div id="memberAddress"></div>
+                    </div>
+
+                    <!-- ✅ FIX ADDED -->
+                    <div class="info-card">
+                        <div class="info-card-title">DOB</div>
+                        <div id="memberDOB"></div>
+                    </div>
+
+                </div>
+
+                <!-- Issued Books -->
+                <div class="table-section" id="issuedSection" style="display:none;">
+                    <div class="table-title">Issued Books</div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book</th>
+                                <th>From</th>
+                                <th>To</th>
+                            </tr>
+                        </thead>
+                        <tbody id="issuedTableBody"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

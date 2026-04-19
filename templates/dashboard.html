@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS - Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-left">
+            <span>LIBRARY</span>
+        </div>
+        <div class="header-center">
+            <input type="text" class="search-bar" placeholder="Search a Book">
+        </div>
+        <div class="header-right">
+            <a href="/dashboard" class="nav-link">Home</a>
+            <a href="/books" class="nav-link">Books</a>
+            <a href="/" class="nav-link">Signin</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">📚</div>
+                <div class="logo-text">LMS</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="#">
+                        <div class="menu-icon">👤</div>
+                        <span>Profile</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/add-book">
+                        <div class="menu-icon">➕</div>
+                        <span>Add Book</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/issue-book">
+                        <div class="menu-icon">📖</div>
+                        <span>Issue Book</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/get-member">
+                        <div class="menu-icon">🔍</div>
+                        <span>Get Member</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/add-members">
+                        <div class="menu-icon">👨‍💼</div>
+                        <span>Add Member</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="/return">
+                        <div class="menu-icon">↩️</div>
+                        <span>Return</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <div class="menu-icon">🚪</div>
+                        <span>Log out</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <div class="content-card">
+                <h1 class="welcome-title">Welcome to LCMS</h1>
+                <p class="welcome-subtitle">
+                    Your comprehensive Library Management System. Manage books, members, and transactions efficiently
+                    with our modern dashboard.
+                </p>
+
+                <!-- STATISTICS GRID -->
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">{{ total_books }}</div>
+                        <div class="stat-label">Total Books</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">{{ total_members }}</div>
+                        <div class="stat-label">Active Members</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">{{ issued_books }}</div>
+                        <div class="stat-label">Active Issues</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">{{ pending_returns }}</div>
+                        <div class="stat-label">Pending Returns</div>
+                    </div>
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div class="action-buttons">
+                    <a href="/add-book">
+                        <button class="btn btn-primary">Add New Book</button>
+                    </a>
+                    <a href="/members-page" class="btn btn-secondary">View All Members</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
